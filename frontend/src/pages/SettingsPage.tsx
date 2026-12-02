@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { z } from "zod";
 import { toast } from "sonner";
 import { Save, User, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,7 @@ export function SettingsPage() {
     queryFn: authApi.getMe,
   });
 
-  const form = useForm<SettingsFormData>({
+  const form = useForm<z.input<typeof settingsSchema>, unknown, SettingsFormData>({
     resolver: zodResolver(settingsSchema),
     defaultValues: {
       name: "",

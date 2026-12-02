@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { z } from "zod";
 import { toast } from "sonner";
 import {
   Plus,
@@ -76,7 +77,7 @@ export function FoodLogPage() {
   const today = new Date().toISOString().split("T")[0];
   const [addOpen, setAddOpen] = useState(false);
 
-  const form = useForm<FoodLogFormData>({
+  const form = useForm<z.input<typeof foodLogSchema>, unknown, FoodLogFormData>({
     resolver: zodResolver(foodLogSchema),
     defaultValues: { meal_type: "lunch", food_name: "" },
   });

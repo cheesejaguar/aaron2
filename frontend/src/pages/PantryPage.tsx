@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { z } from "zod";
 import { toast } from "sonner";
 import {
   Plus,
@@ -234,7 +235,7 @@ export function PantryPage() {
   const [search, setSearch] = useState("");
   const [addOpen, setAddOpen] = useState(false);
 
-  const form = useForm<PantryItemFormData>({
+  const form = useForm<z.input<typeof pantryItemSchema>, unknown, PantryItemFormData>({
     resolver: zodResolver(pantryItemSchema),
     defaultValues: { name: "", quantity: 1, category: "", unit: "" },
   });
