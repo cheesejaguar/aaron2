@@ -9,12 +9,13 @@ RUN npm run build
 # Stage 2: Python dependencies
 FROM python:3.12-slim AS python-deps
 WORKDIR /app
-COPY backend/pyproject.toml ./
-# Create minimal app package so hatchling can build
-RUN mkdir -p app && touch app/__init__.py
-RUN pip install --no-cache-dir hatchling && \
-    pip install --no-cache-dir . && \
-    pip install --no-cache-dir uvicorn[standard]
+COPY backend/pyproject.toml backend/uv.lock ./
+RUN python -m venv /tmp/lock-tools && \
+    /tmp/lock-tools/bin/pip install --no-cache-dir --only-binary=:all: uv==0.13.12 && \
+    /tmp/lock-tools/bin/uv export --locked --no-default-groups --no-emit-project \
+      --quiet --output-file /tmp/runtime-requirements.txt && \
+    /tmp/lock-tools/bin/uv pip install --system --no-build --no-deps --require-hashes \
+      -r /tmp/runtime-requirements.txt
 
 # Stage 3: Production
 FROM python:3.12-slim AS production
