@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { z } from "zod";
 import { toast } from "sonner";
 import { Heart, Plus, Scale, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -72,17 +73,17 @@ export function HealthMetricsPage() {
   const [timeRange, setTimeRange] = useState(30);
   const [activeTab, setActiveTab] = useState<"bp" | "weight" | "cholesterol">("bp");
 
-  const bpForm = useForm<BPLogFormData>({
+  const bpForm = useForm<z.input<typeof bpLogSchema>, unknown, BPLogFormData>({
     resolver: zodResolver(bpLogSchema),
     defaultValues: { systolic: 120, diastolic: 80 },
   });
 
-  const weightForm = useForm<WeightLogFormData>({
+  const weightForm = useForm<z.input<typeof weightLogSchema>, unknown, WeightLogFormData>({
     resolver: zodResolver(weightLogSchema),
     defaultValues: { weight_lbs: 0 },
   });
 
-  const cholForm = useForm<CholesterolLogFormData>({
+  const cholForm = useForm<z.input<typeof cholesterolLogSchema>, unknown, CholesterolLogFormData>({
     resolver: zodResolver(cholesterolLogSchema),
     defaultValues: { total_mg_dl: 0 },
   });
